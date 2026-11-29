@@ -84,6 +84,21 @@ class OnlineSalesRegisterCollector:
         else:
             return f'+7{telephone_number}'
 
+    @staticmethod
+    def get_date_and_time():
+        date_and_time = []
+        now = datetime.datetime.now()
+        date = [['часы', lambda x: x.hour], 
+                ['минуты', lambda x: x.minute], 
+                ['день', lambda x: x.day], 
+                ['месяц', lambda x: x.month], 
+                ['год', lambda x: x.year]]
+
+        for x in date:
+            date_and_time.append(f'{x[0]}: {x[1](now)}')
+
+        return date_and_time
+
 register_collector = OnlineSalesRegisterCollector()
 print(register_collector.name_items)
 print(register_collector.number_items)
@@ -94,3 +109,4 @@ print(register_collector.twenty_percent_tax_calculation())
 print(register_collector.ten_percent_tax_calculation())
 print(register_collector.total_tax())
 print(register_collector.get_telephone_number(2224445570))
+print(register_collector.get_date_and_time())
